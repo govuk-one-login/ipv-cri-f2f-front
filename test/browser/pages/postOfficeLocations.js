@@ -21,6 +21,18 @@ module.exports = class PlaywrightDevPage {
     await this.page.click("#continue");
   }
 
+  // Click Continue and explicitly wait for navigation url to change, avoiding page-load timeout.
+  async continueToNextPage() {
+    const currentUrl = this.page.url();
+
+    await Promise.all([
+      this.page.waitForURL((url) => url.href !== currentUrl, {
+        waitUntil: "commit",
+      }),
+      this.page.click("#continue", { noWaitAfter: true }),
+    ]);
+  }
+
   async firstChoice() {
     await this.page.click("#branches");
   }

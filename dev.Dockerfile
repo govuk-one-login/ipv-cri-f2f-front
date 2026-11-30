@@ -2,16 +2,16 @@ FROM --platform=linux/arm64 arm64v8/node:22.16.0-alpine3.21@sha256:7c87671b1ac87
 
 WORKDIR /app
 
-COPY package.json yarn.lock ./
+COPY package.json package-lock.json ./
 COPY /src ./src
 
-RUN yarn install --frozen-lockfile
-RUN yarn build
+RUN npm ci
+RUN npm run build
 
-# 'yarn install --production' does not prune test packages which are necessary
-# to build the app. So delete nod_modules and reinstall only production packages.
+# The build requires development dependencies, so remove them afterwards and
+# reinstall only production dependencies.
 RUN [ "rm", "-rf", "node_modules" ]
-RUN yarn install --production --frozen-lockfile
+RUN npm ci --omit=dev
 
 FROM --platform=linux/arm64 arm64v8/node:22.16.0-alpine3.21@sha256:7c87671b1ac873bd4b01638792262cd5bd318a8dd5145914c4754802515c4f66 AS final
 
@@ -24,7 +24,7 @@ WORKDIR /app
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/package.json ./
-COPY --from=builder /app/yarn.lock ./
+COPY --from=builder /app/package-lock.json ./
 COPY --from=builder /app/src ./src
 
 # Add in dynatrace layer
@@ -42,4 +42,4 @@ EXPOSE $PORT
 
 ENTRYPOINT ["sh", "-c", "export DT_HOST_ID=F2F-FRONT-$RANDOM && tini npm start"]
 
-CMD ["yarn", "start"]
+CMD ["npm", "start"]

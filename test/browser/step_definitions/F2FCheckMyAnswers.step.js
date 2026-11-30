@@ -251,7 +251,7 @@ Then(
     expect(await poLocations.isCurrentPage()).to.be.true;
     await this.page.waitForLoadState("networkidle");
 
-    await poLocations.continue();
+    await poLocations.continueToNextPage();
   }
 );
 
