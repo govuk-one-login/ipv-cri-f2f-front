@@ -33,6 +33,40 @@ Before(async function (scenario) {
   }
 
   this.page = await this.context.newPage();
+
+  if (process.env.BROWSER_DIAGNOSTICS) {
+    const startedAt = Date.now();
+    const log = (event, details = "") => {
+      console.log(
+        `[browser +${Date.now() - startedAt}ms] ${event}${details ? `: ${details}` : ""}`
+      );
+    };
+
+    this.page.on("framenavigated", (frame) => {
+      if (frame === this.page.mainFrame()) {
+        log("main frame navigated", frame.url());
+      }
+    });
+    this.page.on("domcontentloaded", () =>
+      log("DOMContentLoaded", this.page.url())
+    );
+    this.page.on("load", () => log("load", this.page.url()));
+    this.page.on("requestfailed", (request) =>
+      log(
+        "request failed",
+        `${request.method()} ${request.url()} (${request.failure()?.errorText})`
+      )
+    );
+    this.page.on("response", (response) => {
+      if (response.status() >= 400) {
+        log(
+          "error response",
+          `${response.status()} ${response.request().method()} ${response.url()}`
+        );
+      }
+    });
+    this.page.on("pageerror", (error) => log("page error", error.message));
+  }
 });
 
 // Cleanup after each scenario
