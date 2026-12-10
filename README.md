@@ -45,12 +45,11 @@ This service provides the user interface for the Face to Face (F2F) journey. It:
 
 ### Prerequisites
 - Node.js version per `package.json` / repo tooling
-- yarn
 
 ### Install and build
 ```sh
-yarn install --frozen-lockfile
-yarn build
+npm ci
+npm run build
 ```
 
 ---
@@ -73,8 +72,8 @@ Set up your `.env` based on `.env.example` (ensure `API_BASE_URL` and `IPV_STUB_
 
 Build and start the app:
 ```sh
-yarn build
-yarn start
+npm run build
+npm start
 ```
 
 Start a journey via the IPV stub:
@@ -96,32 +95,32 @@ All scripts are defined in `package.json`.
 
 ### Lint
 ```sh
-yarn lint
+npm run lint
 ```
 
 ### Formatting check (Prettier)
 ```sh
-yarn prettier
+npm run prettier
 ```
 
 ### Unit tests
 ```sh
-yarn test
+npm test
 ```
 
 ### Test coverage
 ```sh
-yarn test:coverage
+npm run test:coverage
 ```
 
 ### Log and PII checks
 ```sh
-yarn test:pii
+npm run test:pii
 ```
 
 ### E2E tests
 ```sh
-yarn test:e2e
+npm run test:e2e:cd
 ```
 ---
 
@@ -132,7 +131,7 @@ Ensure `.env` points at the environment you are testing against (do not commit v
 
 Run:
 ```sh
-yarn test:browser
+npm run test:browser
 ```
 
 To run browser tests against local FE changes, set:
@@ -147,12 +146,12 @@ Tests use:
 
 ### Example Browser Test
 ```sh
-yarn test:browser
+npm run test:browser
 ```
 
 ### Example Browser Test CI-Style
 ```sh
-yarn test:browser:ci
+npm run test:browser:ci
 ```
 
 ---
