@@ -32,7 +32,6 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: 22
-          cache: 'yarn'
 
       - name: Checks if commiting secrets to repo
         uses: pre-commit/action@v3.0.1
@@ -40,19 +39,19 @@ jobs:
           extra_args: "detect-secrets --all-files"
 
       - name: Install dependencies
-        run: yarn install --frozen-lockfile
+        run: npm ci
       
       - name: Install Playwright browsers
-        run: yarn playwright install --with-deps
+        run: npm exec -- playwright install --with-deps
 
       - name: Run lint
-        run: yarn lint
+        run: npm run lint
 
       - name: Run build
-        run: yarn build
+        run: npm run build
 
       - name: Run test and write coverage
-        run: yarn test:coverage
+        run: npm run test:coverage
         
       - name: "Run SonarCloud Scan"
         if: ${{ success() && github.actor != 'dependabot[bot]' }}
@@ -62,7 +61,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Run test and write coverage
-        run: yarn run test:browser:ci
+        run: npm run test:browser:ci
         env:
           LETTER_LANGUAGE_CHOICE_ENABLED: true
 

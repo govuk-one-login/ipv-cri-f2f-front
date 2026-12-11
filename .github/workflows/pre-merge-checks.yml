@@ -16,25 +16,25 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: 22
-          cache: 'yarn'
+          cache: 'npm'
       - name: Install dependencies
-        run: yarn install --frozen-lockfile
+        run: npm ci
       - name: Run lint
-        run: yarn lint
+        run: npm run lint
       - name: Run build
-        run: yarn build
+        run: npm run build
       - name: Run test and write coverage - Pino Logger
-        run: yarn test:coverage
+        run: npm run test:coverage
         env: 
           USE_PINO_LOGGER: true
       - name: Run test and write coverage - HMPO-logger 
-        run: yarn test:coverage
+        run: npm run test:coverage
         env: 
           USE_PINO_LOGGER: false
       - name: Install Playwright browsers
-        run: yarn playwright install --with-deps
+        run: npm exec -- playwright install --with-deps
       - name: Run browser tests
-        run: yarn run test:browser:ci
+        run: npm run test:browser:ci
         env: 
           IPV_STUB_URL: ${{ secrets.IPV_STUB_URL }}
           CUSTOM_FE_URL: http://localhost:5030
@@ -57,9 +57,9 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 22
-      - run: yarn install --frozen-lockfile
-      - run: yarn build
-      - run: yarn test:coverage
+      - run: npm ci
+      - run: npm run build
+      - run: npm run test:coverage
       - name: Run SonarCloud Scan
         if: success() && github.actor != 'dependabot[bot]'
         uses: SonarSource/sonarqube-scan-action@v8.1.0
